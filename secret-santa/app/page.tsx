@@ -1,28 +1,13 @@
 
-import { createClient } from "@/lib/supabase/server";
+import GetUserData from "@/components/Supabase";
 
-import { Suspense } from "react";
-
-async function UserData() {
-
-  const supabase = await createClient();
-
-  const { data: user } = await supabase.from("User").select();
-
-  return <pre>{JSON.stringify(user, null, 2)}</pre>;
-
-}
-
-export default function GetUserData() {
-
+export default function Home() {
   return (
-
-    <Suspense fallback={<div>Loading Users...</div>}>
-
-      <UserData/>
-
-    </Suspense>
-
+    <main>
+      <div className="bg-gray-900 text-white min-h-screen flex flex-col items-center justify-start pt-8">
+        <h1 className="text-4xl">Secret Santa</h1>
+        <GetUserData />
+      </div>
+    </main>
   );
-
 }
